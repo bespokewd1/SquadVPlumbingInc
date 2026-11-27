@@ -190,11 +190,72 @@ otherProjectsGallery:
     src: "/assets/images/gallery/other-projects/residential-04.webp"
     srcSm: "/assets/images/gallery/other-projects/residential-04-sm.webp"
     alt: "Residential furnace and ductwork installation"
+multiUnitDevelopmentGallery:
+  - id: "multi-unit-building-outside-fence"
+    src: "/assets/images/gallery/multi-unit-development/building-outside-fence.webp"
+    srcSm: "/assets/images/gallery/multi-unit-development/building-outside-fence-sm.webp"
+    fullSrc: "/assets/images/gallery/multi-unit-development/building-outside-fence.jpg"
+    alt: "Completed multi-unit building viewed over a wooden fence in Abbottsfield, Edmonton"
+  - id: "multi-unit-building-illustration"
+    src: "/assets/images/gallery/multi-unit-development/building-illustration.webp"
+    srcSm: "/assets/images/gallery/multi-unit-development/building-illustration-sm.webp"
+    fullSrc: "/assets/images/gallery/multi-unit-development/building-illustration.jpg"
+    alt: "Architectural rendering of the Abbottsfield sixplex with white and dark exterior finishes"
+  - id: "multi-unit-building-blueprint"
+    src: "/assets/images/gallery/multi-unit-development/building-blueprint.webp"
+    srcSm: "/assets/images/gallery/multi-unit-development/building-blueprint-sm.webp"
+    fullSrc: "/assets/images/gallery/multi-unit-development/building-blueprint.jpg"
+    alt: "Architectural floor plan for the Abbottsfield sixplex development"
+  - id: "multi-unit-building-outside-close-up"
+    src: "/assets/images/gallery/multi-unit-development/building-outside-close-up.webp"
+    srcSm: "/assets/images/gallery/multi-unit-development/building-outside-close-up-sm.webp"
+    fullSrc: "/assets/images/gallery/multi-unit-development/building-outside-close-up.jpg"
+    alt: "Side view of the completed multi-unit building with entrance steps and a walkway"
+  - id: "multi-unit-building-outside-working"
+    src: "/assets/images/gallery/multi-unit-development/building-outside-working.webp"
+    srcSm: "/assets/images/gallery/multi-unit-development/building-outside-working-sm.webp"
+    fullSrc: "/assets/images/gallery/multi-unit-development/building-outside-working.jpg"
+    alt: "Multi-unit building entrance with steps and exterior ground work in progress"
+  - id: "multi-unit-building-outside-zoomed-out"
+    src: "/assets/images/gallery/multi-unit-development/building-outside-zoomed-out.webp"
+    srcSm: "/assets/images/gallery/multi-unit-development/building-outside-zoomed-out-sm.webp"
+    fullSrc: "/assets/images/gallery/multi-unit-development/building-outside-zoomed-out.jpg"
+    alt: "Wide exterior view of the multi-unit building, fence, and adjacent driveway"
+  - id: "multi-unit-building-pipelines"
+    src: "/assets/images/gallery/multi-unit-development/building-pipelines.webp"
+    srcSm: "/assets/images/gallery/multi-unit-development/building-pipelines-sm.webp"
+    fullSrc: "/assets/images/gallery/multi-unit-development/building-pipelines.jpg"
+    alt: "Exposed red and blue water lines along an unfinished utility corridor"
+  - id: "multi-unit-building-interior-kitchen"
+    src: "/assets/images/gallery/multi-unit-development/building-interior-kitchen.webp"
+    srcSm: "/assets/images/gallery/multi-unit-development/building-interior-kitchen-sm.webp"
+    fullSrc: "/assets/images/gallery/multi-unit-development/building-interior-kitchen.jpg"
+    alt: "Finished kitchen with a black faucet, white cabinetry, and a peninsula counter"
+  - id: "multi-unit-building-interior"
+    src: "/assets/images/gallery/multi-unit-development/building-interior.webp"
+    srcSm: "/assets/images/gallery/multi-unit-development/building-interior-sm.webp"
+    fullSrc: "/assets/images/gallery/multi-unit-development/building-interior.jpg"
+    alt: "Open-plan kitchen and living area with white cabinetry and wood-look flooring"
+  - id: "multi-unit-interior-kitchen"
+    src: "/assets/images/gallery/multi-unit-development/interior-kitchen.webp"
+    srcSm: "/assets/images/gallery/multi-unit-development/interior-kitchen-sm.webp"
+    fullSrc: "/assets/images/gallery/multi-unit-development/interior-kitchen.jpg"
+    alt: "Finished kitchen with white cabinets, a range, refrigerator, and dishwasher"
+  - id: "multi-unit-interior-washroom"
+    src: "/assets/images/gallery/multi-unit-development/interior-washroom.webp"
+    srcSm: "/assets/images/gallery/multi-unit-development/interior-washroom-sm.webp"
+    fullSrc: "/assets/images/gallery/multi-unit-development/interior-washroom.jpg"
+    alt: "Finished bathroom and laundry area with stacked washer and dryer beside a tub and toilet"
+  - id: "multi-unit-interior-washroom-2"
+    src: "/assets/images/gallery/multi-unit-development/interior-washroom-2.webp"
+    srcSm: "/assets/images/gallery/multi-unit-development/interior-washroom-2-sm.webp"
+    fullSrc: "/assets/images/gallery/multi-unit-development/interior-washroom-2.jpg"
+    alt: "Finished bathroom with a tub and shower, toilet, and white vanity"
 ---
 
 {% extends "layouts/base.html" %}
 
-{% macro galleryPanel(category, label, images, isActive=false) %}
+{% macro galleryPanel(category, label, images, isActive=false, description="") %}
   <section
     id="panel-{{ category }}"
     role="tabpanel"
@@ -204,8 +265,10 @@ otherProjectsGallery:
   >
     <div class="cs-panel-heading">
       <h3>{{ label }}</h3>
-      <p>{{ images | length }} project photo{% if images | length != 1 %}s{% endif %}</p>
+      <p>{{ images | length }} project image{% if images | length != 1 %}s{% endif %}</p>
     </div>
+
+    {% if description %}<p class="cs-panel-description">{{ description }}</p>{% endif %}
 
     {% if images | length %}
       <div class="cs-gallery-grid" data-gallery-grid>
@@ -215,7 +278,7 @@ otherProjectsGallery:
             type="button"
             data-photo="{{ img.id }}"
             data-category="{{ category }}"
-            data-full-src="{{ img.src }}"
+            data-full-src="{{ img.fullSrc or img.src }}"
             aria-label="Open image: {{ img.alt }}"
             style="background-image: url('{{ img.srcSm or img.src }}');"
             {% if loop.index > 24 %}hidden data-gallery-extra{% endif %}
@@ -344,7 +407,7 @@ otherProjectsGallery:
         <div class="cs-gallery-intro">
           <div>
             <h2 id="gallery-heading">Work you can inspect.</h2>
-            <p>Choose a service to see the systems, finishes, and field work behind every call.</p>
+            <p>Choose a category to see the systems, finishes, and field work behind every call.</p>
           </div>
           <p class="cs-gallery-note">Select any photo for a closer view. Each category and image has its own shareable link.</p>
         </div>
@@ -401,6 +464,18 @@ otherProjectsGallery:
               <span>Other Projects</span>
               <span class="cs-tab-count" aria-hidden="true">{{ otherProjectsGallery | length }}</span>
             </a>
+            <a
+              class="cs-tab"
+              href="/gallery/?category=multi-unit-development#panel-multi-unit-development"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-multi-unit-development"
+              id="tab-multi-unit-development"
+              data-tab="multi-unit-development"
+            >
+              <span>Multi-unit development</span>
+              <span class="cs-tab-count" aria-hidden="true">{{ multiUnitDevelopmentGallery | length }}</span>
+            </a>
               </div>
             </div>
           </div>
@@ -409,6 +484,7 @@ otherProjectsGallery:
           {{ galleryPanel("gas-fitting", "Gas fitting projects", gasFittingGallery) }}
           {{ galleryPanel("renovation", "Renovation projects", renovationGallery) }}
           {{ galleryPanel("other-projects", "Other field projects", otherProjectsGallery) }}
+          {{ galleryPanel("multi-unit-development", "Abbottsfield sixplex, Edmonton", multiUnitDevelopmentGallery, false, "A completed multi-family development, from drawings to finished spaces. This collection includes an architectural rendering, a floor plan, construction details, and completed interiors and exteriors.") }}
         </div>
       </div>
     </section>

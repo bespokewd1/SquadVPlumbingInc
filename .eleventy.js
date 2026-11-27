@@ -35,6 +35,10 @@ module.exports = function (eleventyConfig) {
     }
 
     eleventyConfig.addFilter("ogKey", keyForRoute);
+    eleventyConfig.addCollection("publishedPosts", (collectionApi) => {
+        const now = new Date();
+        return collectionApi.getFilteredByTag("post").filter((post) => post.date <= now);
+    });
     eleventyConfig.addFilter("ogJson", (value) => JSON.stringify(value).replaceAll("<", "\\u003c"));
     eleventyConfig.addCollection("ogCards", (collectionApi) => {
         const items = collectionApi.getAll().filter((item) => item.data.ogCard);

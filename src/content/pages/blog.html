@@ -66,10 +66,10 @@ permalink: "/blog/"
 
     <div id="banner-310">
         <div class="cs-container">
-            <span class="cs-int-title">Blog</span>
+            <span class="cs-int-title">Latest News</span>
             <div class="cs-breadcrumbs">
                 <a href="/" class="cs-link">Home</a>
-                <a href="/blog/" class="cs-link cs-active">Blog</a>
+                <a href="/blog/" class="cs-link cs-active">Latest News</a>
             </div>
         </div>
         <!--Background Image-->
@@ -96,20 +96,13 @@ permalink: "/blog/"
 
     <div id="blog-listing">
         <div class="cs-container">
-            {% if collections.post | length == 0 %}
+            {% if collections.publishedPosts | length == 0 %}
                 <h1 class="cs-title">
                     No Recent Posts
                 </h1>
             {% else %}
-                {%- for post in collections.post | reverse -%}
-                    {% if post.data.blogPinned %}
-                        {{ blogArticle(post) }}
-                    {% endif %}
-                {%- endfor -%}
-                {%- for post in collections.post | reverse -%}
-                    {% if not post.data.blogPinned %}
-                        {{ blogArticle(post) }}
-                    {% endif %}
+                {%- for post in collections.publishedPosts | reverse -%}
+                    {{ blogArticle(post) }}
                 {%- endfor -%}
             {% endif %}
         </div>

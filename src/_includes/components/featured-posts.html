@@ -6,7 +6,8 @@
     <!--Featured-->
     <div class="cs-featured-group">
         <span class="cs-sidebar-header">Featured Posts</span>
-        {%- for post in collections.featured | reverse -%}
+        {%- for post in collections.publishedPosts | reverse -%}
+            {% if "featured" in post.data.tags %}
             <a class="cs-sidebar-link" href="{{ post.url }}">
                 <picture class="cs-sidebar-img">
                     <img src="{% getUrl post.data.image | resize({ width: 120, height: 120 }) | jpeg %}" alt="{{ post.data.alt }}" width="60" height="60" loading="lazy" decoding="async">
@@ -16,6 +17,7 @@
                     <span class="cs-sidebar-date">{{ post.date | postDate }}</span>
                 </div>
             </a>
+            {% endif %}
         {%- endfor -%}
     </div>
 </div>

@@ -23,6 +23,7 @@ ctaImg: "/assets/images/gallery/plumbing/residential-06.webp"
     <!-- Critical styles are loaded first -->
     <link rel="stylesheet" href="/assets/css/critical.css"/>
     <link rel="stylesheet" href="/assets/css/home-reviews.css"/>
+    <link rel="stylesheet" href="/assets/css/home-bbb.css"/>
     <script defer src="/assets/js/home-reviews.js"></script>
 
     <!-- If we're in production, defer the rest of the home page styles. In development, always load it. Otherwise the site will break when hot-reload is used. -->
@@ -443,14 +444,14 @@ ctaImg: "/assets/images/gallery/plumbing/residential-06.webp"
 </section>
 
      <!-- TRUST BADGES -->
-     <section class="" style="margin-top: 40px;">
+     <section id="trust-badges" style="margin-top: 40px;">
         <div class="max-w-6xl px-4 py-12 flex flex-col w-[80%]" style="margin: auto auto 80px auto;">
 
             <span class="cs-topper">Our Trust Badges</span>
             <h2 class="text-3xl font-semibold mb-4! text-left" >
             Quality You Can Trust
             </h2>
-         <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 items-center">
+         <div class="grid grid-cols-2 lg:grid-cols-5 gap-6 items-center">
 
                 <!-- Card 1 -->
                 <a href="/services" class="group bg-white rounded-xl flex flex-col items-center lg:p-5! justify-evenly aspect-square! " aria-label="View Red Seal certified plumbing services">
@@ -502,6 +503,12 @@ ctaImg: "/assets/images/gallery/plumbing/residential-06.webp"
 
                 </a>
 
+                <a href="https://www.facebook.com/share/p/1CPue6mVAQ/?mibextid=wwXIfr" class="group bg-white rounded-xl flex items-center justify-center p-5 col-span-2 lg:col-span-1" target="_blank" rel="noopener noreferrer" aria-label="View BBB's announcement welcoming SquadV Plumbing, opens in a new tab">
+                    <picture class="cs-icon">
+                        <source srcset="{% getUrl '/assets/images/gallery/trust-badge/BBB-icon.jpg' | resize({ width: 300 }) | webp %}" type="image/webp">
+                        <img src="{% getUrl '/assets/images/gallery/trust-badge/BBB-icon.jpg' | resize({ width: 300 }) | jpeg %}" alt="Better Business Bureau" width="150" height="150" loading="lazy" decoding="async" style="display: block; width: 150px; max-width: 100%; height: auto;">
+                    </picture>
+                </a>
 
             </div>
             </div>
@@ -509,6 +516,8 @@ ctaImg: "/assets/images/gallery/plumbing/residential-06.webp"
     <!-- ============================================ -->
     <!--                 Side By Side                 -->
     <!-- ============================================ -->
+
+    {% include 'sections/home-bbb.html' %}
 
     <section id="RPsbs-313" style="padding: 20px;">
         <div class="cs-container">
