@@ -52,6 +52,12 @@ To use a different local port:
 npm run og:export -- --url http://127.0.0.1:8081
 ```
 
+To regenerate one card while keeping the other manifest entries and images unchanged:
+
+```sh
+npm run og:export -- --key blog-abbottsfield-sixplex-project-completed-edmonton
+```
+
 The exporter accepts only loopback hosts. A static server serving a completed development build also works. Stop watch mode before serving that snapshot if you want to avoid rebuilding while the exporter writes its results.
 
 The exporter checks the studio JSON against the rendered cards. It waits for loaded Roboto 700 and 900 font faces and decodes every image. It rejects browser errors, missing images, duplicate keys or routes, incorrect card dimensions, clipped or overlapping text regions, text crossing into the photo, and horizontal overflow in the desktop, tablet, or mobile studio previews.
@@ -86,6 +92,8 @@ npm run og:check
 ```
 
 A normal build uses the checked-in manifest and JPEGs. It does not launch Chromium or regenerate images. The studio is development-only and must not appear in production output or the sitemap.
+
+Metadata uses absolute image URLs on `https://www.squadvplumbing.ca`, including when the HTML is served from a Workers preview. For the Cloudflare migration, deploy the complete `public` directory, including `assets/images/og`, and connect the production domain. New images can return 404 on the production domain before migration even if they exist on Workers. After migration, check the exact production `og:image` URL returns a JPEG with status 200, then rescan the article in the sharing debugger. Keep the production domain in canonical URLs and image metadata.
 
 The checker reads `public` with htmlparser2 and uses the generated manifest as its image inventory. Each manifest image must appear in the head of exactly one matching built route. It checks the canonical URL, short titles, 100-125 character share description, OG and X metadata parity, image alt text, JPEG MIME type, dimensions, file size, filename hash, and exact source/public image byte equality. It also rejects studio files or references in production output. It leaves metadata on excluded legacy pages alone.
 

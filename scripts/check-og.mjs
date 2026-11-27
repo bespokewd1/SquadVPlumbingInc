@@ -82,7 +82,9 @@ for (const file of buildFiles) {
   assert.equal(studioMarker.test(relative), false, `Studio-only file leaked into public: ${relative}`);
   if (!/\.(?:html|xml|css|js|json|map|txt|webmanifest)$/i.test(file)) continue;
   const html = await fs.readFile(file, "utf8");
-  assert.equal(studioMarker.test(html), false, `Studio reference leaked into public/${relative}`);
+  // Analytics names the studio only to exclude it from tracking.
+  const publicContent = ["assets/js/analytics.js", "assets/js/analytics.js.map"].includes(relative) ? html.replaceAll("admin|og-image-studio", "admin") : html;
+  assert.equal(studioMarker.test(publicContent), false, `Studio reference leaked into public/${relative}`);
   if (!/\.html$/i.test(file)) continue;
   const document = parseDocument(html, { decodeEntities: true });
   const heads = elementsIn(document, "head");

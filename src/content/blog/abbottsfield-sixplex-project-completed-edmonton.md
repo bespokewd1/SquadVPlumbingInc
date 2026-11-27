@@ -1,18 +1,18 @@
 ---
-metaTitle: "Abbottsfield Sixplex Completed | Squad V Plumbing"
+metaTitle: "Abbottsfield Sixplex Plumbing, Edmonton | SquadV"
 ogCard: true
-ogTitle: "Abbottsfield Sixplex Completed | Squad V Plumbing"
-ogDescription: "Our Abbottsfield sixplex in Edmonton is complete. See the project and talk to SquadV about your next multi-unit build."
+ogTitle: "Abbottsfield Sixplex Plumbing, Edmonton | SquadV"
+ogDescription: "Explore our completed Abbottsfield sixplex project in Edmonton and contact SquadV Plumbing about your next multi-unit build."
 ogHeadline: "Abbottsfield sixplex complete"
-ogDetail: "From drawings to completion in Edmonton"
+ogDetail: "Multi-unit plumbing in Edmonton"
 ogAction: "See the completed project"
 ogPhoto: "/assets/images/gallery/multi-unit-development/building-outside-fence.jpg"
 ogPhotoAlt: "Completed Abbottsfield project exterior behind a wood fence"
 ogImagePosition: "center center"
-ogImageAlt: "Squad V Plumbing project announcement with the completed Abbottsfield exterior. Abbottsfield sixplex complete. From drawings to completion in Edmonton."
+ogImageAlt: "Squad V Plumbing card with the completed Abbottsfield building exterior. Abbottsfield sixplex complete. Multi-unit plumbing in Edmonton. See the completed project at squadvplumbing.ca."
 title: "Abbottsfield Sixplex Project Completed in Edmonton"
 url: abbottsfield-sixplex-project-completed-edmonton
-description: "SquadV's sixplex project in Abbottsfield, Edmonton is complete. View the project photos and contact us about your next new build or multi-unit development."
+description: "See SquadV Plumbing work on a completed sixplex in Abbottsfield, Edmonton. Browse project photos and contact our team about your next multi-unit build."
 author: Squad V Plumbing Inc.
 date: 2026-11-27T00:00:00.000Z
 tags:

@@ -9,7 +9,7 @@ import sharp from "sharp";
 import ogCards from "../src/config/og-cards.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const { values } = parseArgs({ options: { url: { type: "string", default: "http://127.0.0.1:8080" } } });
+const { values } = parseArgs({ options: { url: { type: "string", default: "http://127.0.0.1:8080" }, key: { type: "string" } } });
 const base = new URL(values.url);
 assert.ok(["http:", "https:"].includes(base.protocol), "Use an HTTP development server.");
 assert.ok(["127.0.0.1", "localhost", "[::1]"].includes(base.hostname), "Capture must use a loopback development server.");
@@ -121,14 +121,16 @@ try {
   assert.equal(await page.locator("script#og-card-data[type='application/json']").count(), 1, "Studio needs one JSON inventory.");
   const descriptors = JSON.parse(await page.locator("#og-card-data").textContent());
   validateDescriptors(descriptors);
+  const selected = values.key ? descriptors.filter(card => card.key === values.key) : descriptors;
+  assert.ok(selected.length > 0, `Unknown OG card key: ${values.key}`);
   report.descriptors = descriptors;
   const actualKeys = await page.locator("[data-og-card]").evaluateAll(cards => cards.map(card => card.dataset.ogCard));
   assert.deepEqual([...actualKeys].sort(), descriptors.map(card => card.key).sort(), "DOM cards do not match the JSON inventory.");
   const exportGeometry = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
   assert.ok(exportGeometry.document <= exportGeometry.viewport + 1, "Export studio overflows horizontally.");
   const staged = [];
-  const next = {};
-  for (const descriptor of descriptors) {
+  const next = values.key ? JSON.parse(await fs.readFile(manifestPath, "utf8")) : {};
+  for (const descriptor of selected) {
     const { key } = descriptor;
     const card = page.locator(`[data-og-card="${key}"]`);
     assert.equal(await card.count(), 1, `${key}: expected exactly one card.`);
